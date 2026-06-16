@@ -1,6 +1,9 @@
 import { clerkMiddleware } from '@clerk/nextjs/server';
 
-export default clerkMiddleware();
+const _handler = clerkMiddleware();
+export default function proxy(...args) {
+  return _handler(...args);
+}
 
 export const config = {
   matcher: [

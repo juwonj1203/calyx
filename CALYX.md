@@ -78,30 +78,23 @@ in `app/submit/actions.js`. The server action:
 ## Current Setup Status
 
 - Supabase dependency installed
-- Schema and seed SQL created
+- Schema and seed SQL created and run against live Supabase project
 - Server-side tier API routes created
 - NDA/access request workflow created
 - Mod panel and mod-only ledger created
 - Server-side submission hashing/certificate created
+- Request ownership security check added to `/api/requests/[kind]/[id]`
+- Moderator email set to `juwonj1203@gmail.com`
 - `npm run lint` passes
 - `npm run build` passes
 - Manual route smoke test passed for `/`, `/feed`, `/ideas/calyx-001`, `/submit`, `/dashboard`, `/ledger`, `/mod`, `/sign-up`, `/sign-in`, `/onboarding`
 - Unauthenticated tier content checks return 401 and do not expose Tier 1/Tier 2 text
 - Unauthenticated ledger/mod checks return access denied
 - Production build client assets were scanned; private tier phrases are absent from `.next/static` and only appear in server chunks
-- Vercel CLI 54.14.0 is installed
+- Supabase connected — URL, anon key, and service role key configured in `.env.local`
+- Deployed to Vercel — live at https://calyx-nu.vercel.app
+- All 9 environment variables set on Vercel production
 
-## Pending User Input
+## Pending
 
-To switch from fallback mode to real Supabase, fill `.env.local` with:
-
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY`
-
-Then run `supabase/schema.sql` and `supabase/seed.sql` in the Supabase SQL
-editor for the project.
-
-Vercel deployment is not complete yet. After Supabase credentials are available,
-deploy with the same Supabase and Clerk environment variables and record the live
-URL here.
+Nothing blocking. The app is fully deployed and live.
