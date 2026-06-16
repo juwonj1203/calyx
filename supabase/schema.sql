@@ -45,6 +45,19 @@ create table if not exists mod_emails (
   email text not null unique
 );
 
+create table if not exists email_verifications (
+  id uuid primary key default gen_random_uuid(),
+  user_id text not null,
+  kind text not null check (kind in ('school', 'investor')),
+  email text not null,
+  code text not null,
+  expires_at timestamptz not null,
+  verified_at timestamptz,
+  created_at timestamptz not null default now(),
+  unique (user_id, kind)
+);
+
+create index if not exists email_verifications_user_id_idx on email_verifications(user_id);
 create index if not exists ideas_user_id_idx on ideas(user_id);
 create index if not exists ndas_idea_id_idx on ndas(idea_id);
 create index if not exists ndas_investor_id_idx on ndas(investor_id);

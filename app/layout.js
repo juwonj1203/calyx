@@ -4,6 +4,7 @@ import "./globals.css";
 import Providers from "./providers";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import TosGate from "@/components/TosGate";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -37,9 +38,11 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col">
         <ClerkProvider>
           <Providers>
-            <Nav />
-            {children}
-            <Footer />
+            <TosGate>
+              <Nav />
+              {children}
+              <Footer />
+            </TosGate>
           </Providers>
         </ClerkProvider>
       </body>

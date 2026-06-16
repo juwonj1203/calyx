@@ -2,51 +2,50 @@ import Link from "next/link";
 import RevealOnScroll from "@/components/RevealOnScroll";
 
 export const metadata = {
-  title: "Calyx — Secure Idea Marketplace",
+  title: "Calyx — Teen Idea Marketplace",
   description:
-    "Post and discover breakthrough ideas with tiered disclosure.",
+    "Where middle and high schoolers pitch their inventions to real investors.",
 };
 
-/* ── Tier data ──────────────────────────────────────────────── */
-const tiers = [
+/* ── How it works steps ─────────────────────────────────────── */
+const steps = [
   {
-    number: "0",
-    title: "Public",
-    subtitle: "Visible to everyone",
+    number: "1",
+    title: "Students Post",
+    subtitle: "School email required",
     borderClass: "border-gold",
     badgeClass: "bg-gold text-navy",
     items: [
-      "Idea type (Invention or Business Idea)",
-      "Sector",
-      "Hook — one-line summary",
-      "Market size estimate",
-      "Development stage",
-    ],
-  },
-  {
-    number: "1",
-    title: "NDA Required",
-    subtitle: "Unlocks after signing an NDA",
-    borderClass: "border-cream-dark/30",
-    badgeClass: "bg-navy-mid text-cream",
-    items: [
-      "How the idea works",
-      "Why existing solutions fail",
-      "Innovator background & credentials",
-      "Early evidence or pilot results",
+      "Verify your school email (.edu or equivalent)",
+      "Fill in your idea — hook, how it works, market size",
+      "Add your asking price, roadmap, and contact info",
+      "Submission is timestamped with an authorship certificate",
     ],
   },
   {
     number: "2",
-    title: "Formal Interest",
-    subtitle: "Unlocks after expressing intent",
+    title: "Investors Browse",
+    subtitle: "Open after 18+ ToS agreement",
+    borderClass: "border-cream-dark/30",
+    badgeClass: "bg-navy-mid text-cream",
+    items: [
+      "Agree to the Terms of Service — no account needed",
+      "See every idea in full: pitch, how it works, opportunity",
+      "Filter by sector, stage, and market size",
+      "Browsing is subject to the creator's IP rights",
+    ],
+  },
+  {
+    number: "3",
+    title: "Connect Directly",
+    subtitle: "Reach out to the creator",
     borderClass: "border-cream-dark/10",
     badgeClass: "bg-navy text-cream border border-cream-dark/20",
     items: [
-      "Full technical or business detail",
-      "Asking price or equity terms",
-      "Roadmap",
-      "Direct contact information",
+      "Contact info is visible on every listing",
+      "Get Verified to signal you're a serious, trusted buyer",
+      "Negotiate terms directly with the teen innovator",
+      "All interactions are logged on the public Ledger",
     ],
   },
 ];
@@ -95,7 +94,7 @@ export default function Home() {
                 className="px-7 py-4 bg-gold text-navy font-semibold text-base rounded-xl hover:bg-gold-light transition-colors shadow-btn-green"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                Sign Up as a Student →
+                Post as a Student →
               </Link>
               <Link
                 href="/feed"
@@ -162,7 +161,7 @@ export default function Home() {
                 <div className="grid grid-cols-3 gap-4">
                   {[
                     { icon: "●", title: "Capture the spark", desc: "Turn a shower-thought into a structured pitch in minutes.", color: "bg-gold/10 text-gold" },
-                    { icon: "◆", title: "Protect what's theirs", desc: "A legal gate ensures no one can copy an idea without a signed agreement.", color: "bg-accent2/10 text-accent2" },
+                    { icon: "◆", title: "Protect what's theirs", desc: "Every idea is timestamped and our ToS makes clear: no use without the creator's written permission.", color: "bg-accent2/10 text-accent2" },
                     { icon: "□", title: "Open the door", desc: "Connect directly with investors and mentors who can fund the work.", color: "bg-gold/10 text-gold" },
                   ].map((card) => (
                     <div key={card.title} className="bg-navy-light border border-cream-dark/8 rounded-2xl p-5 shadow-card">
@@ -180,7 +179,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── 3. HOW IT WORKS — THREE TIERS ───────────────────── */}
+      {/* ── 3. HOW IT WORKS ─────────────────────────────────── */}
       <section id="how-it-works" className="bg-navy px-6 py-20">
         <div className="max-w-5xl mx-auto">
           <RevealOnScroll>
@@ -192,21 +191,21 @@ export default function Home() {
                 How Calyx works
               </h2>
               <span className="text-dimmer text-xs hidden sm:block" style={{ fontFamily: "var(--font-mono)" }}>
-                FOR STUDENTS
+                3 SIMPLE STEPS
               </span>
             </div>
           </RevealOnScroll>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {tiers.map((tier, i) => (
-              <RevealOnScroll key={tier.number} delay={i * 120}>
-                <div className={`h-full flex flex-col gap-5 border-t-2 ${tier.borderClass} pt-5 bg-navy`}>
+            {steps.map((step, i) => (
+              <RevealOnScroll key={step.number} delay={i * 120}>
+                <div className={`h-full flex flex-col gap-5 border-t-2 ${step.borderClass} pt-5 bg-navy`}>
                   <div className="flex items-center gap-3">
                     <span
-                      className={`text-xs font-bold px-2 py-0.5 rounded tracking-widest uppercase ${tier.badgeClass}`}
+                      className={`text-xs font-bold px-2 py-0.5 rounded tracking-widest uppercase ${step.badgeClass}`}
                       style={{ fontFamily: "var(--font-mono)" }}
                     >
-                      {tier.number}
+                      {step.number}
                     </span>
                   </div>
                   <div>
@@ -214,14 +213,14 @@ export default function Home() {
                       className="text-cream font-semibold text-lg"
                       style={{ fontFamily: "var(--font-display)" }}
                     >
-                      {tier.title}
+                      {step.title}
                     </h3>
                     <p className="text-cream/45 text-xs mt-1 tracking-wide">
-                      {tier.subtitle}
+                      {step.subtitle}
                     </p>
                   </div>
                   <ul className="flex flex-col gap-2 mt-auto">
-                    {tier.items.map((item) => (
+                    {step.items.map((item) => (
                       <li key={item} className="flex items-start gap-2 text-sm text-cream/65">
                         <span className="text-gold mt-0.5 shrink-0">›</span>
                         {item}
@@ -249,13 +248,13 @@ export default function Home() {
           </RevealOnScroll>
           <RevealOnScroll delay={100}>
             <p className="text-cream/55 leading-relaxed">
-              Your idea deserves a fair shot — not a leap of blind faith.
+              Your idea deserves a real audience — starting now.
             </p>
             <ul className="mt-6 flex flex-col gap-4">
               {[
-                "Post your idea with only as much detail as you're comfortable sharing — then unlock more as trust grows.",
-                "Every view, download, and NDA signature is logged on the Ledger, giving you a permanent record of who showed interest.",
-                "Set your asking price and terms before any conversation begins — no negotiating from a position of weakness.",
+                "Verify your school email once, then post your full pitch — how it works, your background, your price, your terms.",
+                "Every submission earns a timestamped authorship certificate logged on the Ledger, so you always have proof of who came first.",
+                "Investors see your contact info and come to you — no chasing, no cold calls.",
               ].map((point) => (
                 <li key={point} className="flex items-start gap-3 text-sm text-cream/60 leading-relaxed">
                   <span className="text-gold mt-1 shrink-0 text-base">›</span>
@@ -282,9 +281,9 @@ export default function Home() {
             </p>
             <ul className="mt-6 flex flex-col gap-4">
               {[
-                "Browse a curated feed of vetted inventions and business ideas filtered by sector, stage, and market size.",
-                "Get Verified status unlocks priority access and signals to creators that you're a serious, trusted buyer.",
-                "A structured disclosure process means less time on calls that go nowhere and more signal from day one.",
+                "Browse all ideas in full — pitch, how it works, asking price, contact info — with just a quick 18+ ToS agreement. No account needed.",
+                "Get Verified to signal you're a serious, trusted buyer and stand out to creators.",
+                "Reach out directly — every listing includes the innovator's contact details so you can move fast.",
               ].map((point) => (
                 <li key={point} className="flex items-start gap-3 text-sm text-navy/65 leading-relaxed">
                   <span className="text-navy/50 mt-1 shrink-0 text-base">›</span>
@@ -304,7 +303,7 @@ export default function Home() {
               className="text-4xl font-semibold text-cream"
               style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.025em" }}
             >
-              Ready to protect your next idea?
+              Ready to share your next big idea?
             </h2>
           </RevealOnScroll>
           <RevealOnScroll delay={100}>

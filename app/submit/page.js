@@ -216,6 +216,7 @@ function Certificate({ screenResult, authRecord, idea }) {
 
 export default function SubmitPage() {
   const { role } = useRole();
+  const [schoolVerified, setSchoolVerified] = useState(null); // null = loading
   const [form, setForm]           = useState(INITIAL);
   const [errors, setErrors]       = useState({});
   const [topError, setTopError]   = useState(false);
@@ -224,6 +225,14 @@ export default function SubmitPage() {
   const [screenResult, setScreenResult] = useState(null);
   const [authRecord, setAuthRecord]     = useState(null);
   const [createdIdea, setCreatedIdea]   = useState(null);
+
+  useEffect(() => {
+    if (role !== "innovator") return;
+    fetch("/api/verify/status")
+      .then((r) => r.json())
+      .then((d) => setSchoolVerified(d.schoolVerified ?? false))
+      .catch(() => setSchoolVerified(false));
+  }, [role]);
 
   function field(key) {
     return (e) => {
@@ -277,6 +286,36 @@ export default function SubmitPage() {
 
     return () => { clearInterval(iv); clearTimeout(t); };
   }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (role === "innovator" && schoolVerified === null) {
+    return (
+      <div className="min-h-screen bg-navy flex items-center justify-center">
+        <span className="w-2.5 h-2.5 rounded-full bg-gold animate-pulse" />
+      </div>
+    );
+  }
+
+  if (role === "innovator" && schoolVerified === false) {
+    return (
+      <div className="min-h-screen bg-navy flex items-center justify-center px-4">
+        <div className="flex flex-col items-center text-center gap-6 max-w-sm">
+          <p className="text-cream text-base leading-relaxed font-semibold">
+            School email required
+          </p>
+          <p className="text-cream/50 text-sm leading-relaxed">
+            You need to verify a school or university email before posting ideas on Calyx.
+          </p>
+          <Link
+            href="/verify-school"
+            className="px-6 py-3 bg-gold text-navy font-semibold text-sm tracking-wide rounded-xl hover:bg-gold-light transition-colors shadow-btn-green"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Verify School Email →
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   if (role === "investor") {
     return (

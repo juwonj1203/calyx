@@ -16,24 +16,22 @@ const columns = [
   {
     heading: "Product",
     links: [
-      { label: "How it works", href: "#how-it-works" },
+      { label: "How it works", href: "/#how-it-works" },
       { label: "Browse Ideas", href: "/feed" },
-      { label: "Safety", href: "#" },
     ],
   },
   {
     heading: "For Students",
     links: [
       { label: "Post an Idea", href: "/submit" },
-      { label: "IP Protection", href: "#" },
-      { label: "Resources", href: "#" },
+      { label: "Get Verified", href: "/verify-school" },
     ],
   },
   {
     heading: "Company",
     links: [
-      { label: "About", href: "#" },
-      { label: "Get Verified", href: "/verify" },
+      { label: "About", href: "/" },
+      { label: "Investor Verify", href: "/verify" },
       { label: "Ledger", href: "/ledger" },
     ],
   },
