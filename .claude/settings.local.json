@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\juwon\\\\OneDrive\\\\바탕 화면\\\\vs code\\\\project 1\" -Filter \"*.md\" -Exclude \"node_modules\")",
+      "Bash(Select-Object FullName)",
+      "Bash(find \"/mnt/c/Users/juwon/OneDrive/바탕 화면/vs code/project 1\" -name \"*.md\" -not -path \"*/node_modules/*\" 2>/dev/null)",
+      "Bash(ls \"/mnt/c/Users/juwon/OneDrive/바탕 화면/vs code/project 1/\" 2>/dev/null || echo \"path not found\")"
+    ]
+  }
+}

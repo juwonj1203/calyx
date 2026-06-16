@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ── Warm cream/green palette (Vanilla) ─────────────────────── */
+  --color-navy:        #faf6ec;   /* main page/content bg */
+  --color-navy-light:  #ffffff;   /* card & panel bg */
+  --color-navy-mid:    #ece5d6;   /* section & table-header bg */
+  --color-cream:       #1c1810;   /* primary text */
+  --color-cream-dark:  #211d15;   /* body text + footer bg; used as border base */
+  --color-gold:        #1a7f4a;   /* accent green */
+  --color-gold-light:  #22a05e;   /* hover green */
+  --color-offwhite:    #f1ece0;   /* outer page wrapper bg */
+
+  /* Extra warm-palette tokens */
+  --color-muted:       #6f685a;
+  --color-dimmer:      #9b9282;
+  --color-accent2:     #6244e8;
+  --color-warm-field:  #f4efe3;
+
+  /* Font variables */
+  --font-sans:    var(--font-hanken-grotesk);
+  --font-mono:    var(--font-space-mono);
+  --font-display: var(--font-space-grotesk);
+}
+
+/* Staggered card fade-in used by IdeaCard */
+@keyframes calyx-fade-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Card shadow utilities */
+.shadow-card {
+  box-shadow: 0 14px 32px -26px rgba(40, 34, 20, 0.4);
+}
+.shadow-card-lg {
+  box-shadow: 0 40px 90px -45px rgba(40, 34, 20, 0.4);
+}
+.shadow-btn-green {
+  box-shadow: 0 12px 24px -10px rgba(26, 127, 74, 0.5);
+}
+
+/* Base — html gets the outer bg so there's no flash */
+html {
+  background-color: #f1ece0;
+}
+
+body {
+  background-color: #faf6ec;
+  color: #1c1810;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
