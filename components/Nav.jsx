@@ -48,7 +48,7 @@ export default function Nav() {
   const [isMod, setIsMod] = useState(false);
 
   const isInnovator = role === "innovator";
-  const roleLabel = isInnovator ? "Young Innovator" : "Investor / Company";
+  const roleLabel = isInnovator ? "Student" : "Investor / Company";
   const rolePillClass = isInnovator
     ? "bg-gold text-navy font-semibold"
     : "border border-gold text-gold";

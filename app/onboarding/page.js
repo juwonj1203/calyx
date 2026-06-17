@@ -41,7 +41,7 @@ export default function OnboardingPage() {
 
   const messages = {
     innovator: "Your ideas are protected from the moment you post them.",
-    investor:  "Discover breakthrough ideas from the next generation of innovators.",
+    investor:  "Discover breakthrough ideas from the next generation of students.",
   };
 
   return (

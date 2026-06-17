@@ -322,11 +322,11 @@ export default function SubmitPage() {
       <div className="min-h-screen bg-navy flex items-center justify-center px-4">
         <div className="flex flex-col items-center text-center gap-6 max-w-sm">
           <p className="text-cream text-base leading-relaxed">
-            This area is for Young Innovators only.
+            This area is for Students only.
           </p>
           <p className="text-cream/50 text-sm leading-relaxed">
             As an investor, you can browse and unlock ideas — but posting is
-            reserved for innovators.
+            reserved for students.
           </p>
           <Link
             href="/feed"

@@ -1,5 +1,8 @@
 import Link from "next/link";
 import RevealOnScroll from "@/components/RevealOnScroll";
+import { countIdeas } from "@/lib/serverIdeas";
+import { countVerified } from "@/lib/serverVerification";
+import { countMonthlyVisits } from "@/lib/serverVisits";
 
 export const metadata = {
   title: "Calyx — Teen Idea Marketplace",
@@ -44,14 +47,28 @@ const steps = [
     items: [
       "Contact info is visible on every listing",
       "Get Verified to signal you're a serious, trusted buyer",
-      "Negotiate terms directly with the teen innovator",
+      "Negotiate terms directly with the student",
       "All interactions are logged on the public Ledger",
     ],
   },
 ];
 
 /* ── Page ───────────────────────────────────────────────────── */
-export default function Home() {
+export default async function Home() {
+  const [ideasCount, monthlyVisits, studentsCount, investorsCount] = await Promise.all([
+    countIdeas().catch(() => 0),
+    countMonthlyVisits().catch(() => 0),
+    countVerified("school").catch(() => 0),
+    countVerified("investor").catch(() => 0),
+  ]);
+
+  const stats = [
+    { value: ideasCount.toLocaleString(), label: "IDEAS POSTED" },
+    { value: monthlyVisits.toLocaleString(), label: "VISITORS THIS MONTH" },
+    { value: (studentsCount + investorsCount).toLocaleString(), label: "INNOVATORS & INVESTORS" },
+    { value: "100%", label: "CREATOR-OWNED" },
+  ];
+
   return (
     <div className="flex flex-col">
 
@@ -116,12 +133,7 @@ export default function Home() {
           {/* Stats strip */}
           <RevealOnScroll delay={320}>
             <div className="flex flex-wrap justify-center gap-10 mt-8 pt-8 border-t border-cream-dark/10 w-full max-w-2xl">
-              {[
-                { value: "1,200+", label: "IDEAS PITCHED" },
-                { value: "340", label: "VETTED INVESTORS" },
-                { value: "28", label: "IDEAS FUNDED" },
-                { value: "100%", label: "CREATOR-OWNED" },
-              ].map((s) => (
+              {stats.map((s) => (
                 <div key={s.label} className="text-center">
                   <div className="text-2xl sm:text-3xl font-semibold text-cream" style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.02em" }}>{s.value}</div>
                   <div className="text-dimmer text-xs mt-1" style={{ fontFamily: "var(--font-mono)" }}>{s.label}</div>
@@ -236,14 +248,14 @@ export default function Home() {
 
       {/* ── 4. WHO IT'S FOR ─────────────────────────────────── */}
       <section className="grid md:grid-cols-2">
-        {/* Left — Innovators */}
+        {/* Left — Students */}
         <div className="bg-navy-light px-10 py-20 flex flex-col gap-6 border-r border-cream-dark/10">
           <RevealOnScroll>
             <h2
               className="text-3xl font-semibold text-cream"
               style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.02em" }}
             >
-              For Innovators
+              For Students
             </h2>
           </RevealOnScroll>
           <RevealOnScroll delay={100}>
@@ -283,7 +295,7 @@ export default function Home() {
               {[
                 "Browse all ideas in full — pitch, how it works, asking price, contact info — with just a quick 18+ ToS agreement. No account needed.",
                 "Get Verified to signal you're a serious, trusted buyer and stand out to creators.",
-                "Reach out directly — every listing includes the innovator's contact details so you can move fast.",
+                "Reach out directly — every listing includes the student's contact details so you can move fast.",
               ].map((point) => (
                 <li key={point} className="flex items-start gap-3 text-sm text-navy/65 leading-relaxed">
                   <span className="text-navy/50 mt-1 shrink-0 text-base">›</span>

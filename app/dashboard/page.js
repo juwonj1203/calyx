@@ -116,14 +116,14 @@ function WrongRole({ toggleRole }) {
     <div className="min-h-screen bg-navy flex items-center justify-center px-4">
       <div className="flex flex-col items-center text-center gap-6 max-w-sm">
         <p className="text-cream/60 text-base leading-relaxed">
-          Switch to Young Innovator mode to view your dashboard.
+          Switch to Student mode to view your dashboard.
         </p>
         <button
           onClick={toggleRole}
           className="px-6 py-3 bg-gold text-navy font-semibold text-sm tracking-wide rounded-xl hover:bg-gold-light transition-colors shadow-btn-green"
           style={{ fontFamily: "var(--font-display)" }}
         >
-          Switch to Innovator Mode
+          Switch to Student Mode
         </button>
         <Link href="/submit" className="text-cream/40 text-sm hover:text-gold transition-colors">
           Or post an idea first
@@ -165,7 +165,7 @@ export default function DashboardPage() {
         if (!res.ok) {
           const data = await res.json().catch(() => ({}));
           if (active) {
-            setServerMessage(data.error ?? "Sign in as an innovator to load live dashboard data.");
+            setServerMessage(data.error ?? "Sign in as a student to load live dashboard data.");
             setIdeas([]);
             setRequests([]);
           }
@@ -202,7 +202,7 @@ export default function DashboardPage() {
           <h1 className="text-5xl font-semibold text-cream mb-1" style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.025em" }}>
             My Dashboard
           </h1>
-          <p className="text-cream/45 text-sm tracking-wide">Innovator Overview</p>
+          <p className="text-cream/45 text-sm tracking-wide">Student Overview</p>
         </div>
 
         {serverMessage && (

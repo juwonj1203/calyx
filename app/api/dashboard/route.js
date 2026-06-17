@@ -6,7 +6,7 @@ export async function GET() {
     const user = await getRequestUser();
     if (!user) return Response.json({ error: "Sign in required" }, { status: 401 });
     if (user.role !== "innovator") {
-      return Response.json({ error: "Innovator role required" }, { status: 403 });
+      return Response.json({ error: "Student role required" }, { status: 403 });
     }
 
     const dashboard = await listFounderDashboard(user.id);

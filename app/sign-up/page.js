@@ -116,13 +116,13 @@ export default function SignUpPage() {
         <div className="flex flex-col sm:flex-row gap-4 w-full">
           <RoleCard
             icon={<BulbIcon />}
-            heading="Young Innovator"
+            heading="Student"
             bullets={[
               "Post your ideas securely",
               "Control who sees your details",
               "Get discovered by real investors",
             ]}
-            buttonLabel="Sign up as Innovator"
+            buttonLabel="Sign up as Student"
             variant="filled"
             onClick={() => chooseRole("innovator")}
           />

@@ -57,6 +57,19 @@ create table if not exists email_verifications (
   unique (user_id, kind)
 );
 
+create table if not exists site_visits (
+  date date primary key,
+  count integer not null default 0
+);
+
+create or replace function increment_site_visit(visit_date date)
+returns void language plpgsql as $$
+begin
+  insert into site_visits (date, count) values (visit_date, 1)
+  on conflict (date) do update set count = site_visits.count + 1;
+end;
+$$;
+
 create index if not exists email_verifications_user_id_idx on email_verifications(user_id);
 create index if not exists ideas_user_id_idx on ideas(user_id);
 create index if not exists ndas_idea_id_idx on ndas(idea_id);
